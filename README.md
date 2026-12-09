@@ -38,6 +38,13 @@ $config['search_api.server.SERVER_ID']['backend_config']['url'] = getenv('MEILIS
 $config['search_api.server.SERVER_ID']['backend_config']['api_key'] = getenv('MEILISEARCH_API_KEY');
 ```
 
+`settings.php` takes precedence over the stored configuration but does not delete it: a key already saved in the server form stays in exports. Remove it, then check that the stored key is empty:
+
+```bash
+drush config:set search_api.server.SERVER_ID backend_config.api_key '' -y
+drush config:get search_api.server.SERVER_ID backend_config.api_key
+```
+
 A key stored in configuration is kept when the key field is left empty, except when the URL's scheme, host or port changes: the key must then be entered again.
 
 Use a dedicated key with the `search`, `documents.*`, `indexes.*`, `settings.*`, `stats.get`, `tasks.get` and `version` actions rather than the master key. The actions of a Meilisearch key cannot be edited afterwards: to add one, create a new key and replace the old one.
