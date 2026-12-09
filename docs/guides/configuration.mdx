@@ -26,6 +26,8 @@ $config['search_api.server.SERVER_ID']['backend_config']['api_key'] = getenv('ME
 
 This also lets each environment point at its own instance. Override both: with only the key in `settings.php`, the URL stays editable in the form and the module sends the key to whatever URL is saved there, as it cannot ask for a key it does not store. A key stored in configuration is protected instead: when the URL's scheme, host or port changes, the form asks for the key again rather than send the stored one to the new host.
 
+A key already saved in the server form stays in the configuration, and in its exports, after you add the `settings.php` override. Remove it as shown in [Keep the key out of configuration](/guides/meilisearch-cloud#keep-the-key-out-of-configuration).
+
 ## Changing the connection
 
 Saving the server with a new URL, key or index prefix creates the indexes on the new target, pushes their settings and queues everything for re-indexing. When the URL comes from a `settings.php` override instead, the module creates a missing index the first time it indexes into it.
